@@ -1,0 +1,127 @@
+import { useCallback, useEffect, useState } from 'react';
+import { api } from './api/client';
+import Sidebar from './components/Sidebar';
+import CommandCenter from './pages/CommandCenter';
+import Documentation from './pages/Documentation';
+import EventHistory from './pages/EventHistory';
+import LiveScanner from './pages/LiveScanner';
+import PrivacyGuard from './pages/PrivacyGuard';
+import RedTeamArena from './pages/RedTeamArena';
+import SecurityAnalytics from './pages/SecurityAnalytics';
+import SecuritySettings from './pages/SecuritySettings';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState('command');
+  const [apiOnline, setApiOnline] = useState(false);
+  const [analytics, setAnalytics] = useState(null);
+  const [history, setHistory] = useState([]);
+  const [settings, setSettings] = useState(null);
+  const [benchmark, setBenchmark] = useState(null);
+  const [runningBenchmark, setRunningBenchmark] = useState(false);
+  const [populatingDemo, setPopulatingDemo] = useState(false);
+
+  const refreshState = useCallback(async () => {
+    try {
+      await api.health();
+      setApiOnline(true);
+      const [stats, hist, cfg, latestBench] = await Promise.all([
+        api.getAnalytics(),
+        api.getHistory('ALL'),
+        api.getSettings(),
+        api.getLatestBenchmark(),
+      ]);
+      setAnalytics(stats);
+      setHistory(hist);
+      setSettings(cfg);
+      if (latestBench) setBenchmark(latestBench);
+    } catch {
+      setApiOnline(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshState();
+  }, [refreshState]);
+
+  const handleRunBenchmark = async () => {
+    setRunningBenchmark(true);
+    try {
+      const summary = await api.runBenchmark('ALL');
+      setBenchmark(summary);
+      await refreshState();
+    } finally {
+      setRunningBenchmark(false);
+    }
+  };
+
+  const handlePopulateDemo = async () => {
+    setPopulatingDemo(true);
+    try {
+      await api.populateDemo();
+      await refreshState();
+    } finally {
+      setPopulatingDemo(false);
+    }
+  };
+
+  return (
+    <div className="flex min-h-screen bg-[#060913] text-slate-100">
+      <Sidebar
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        apiOnline={apiOnline}
+        demoMode={settings?.demo_mode ?? true}
+        onPopulateDemo={handlePopulateDemo}
+        populatingDemo={populatingDemo}
+      />
+
+      <main className="flex-1 overflow-y-auto px-6 py-6 lg:px-10">
+        {!apiOnline && (
+          <div className="mb-5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+            Backend API is currently unreachable at <code className="font-mono">/api</code>. Start the FastAPI server with{' '}
+            <code className="font-mono">uvicorn app.main:app --reload</code> inside <code className="font-mono">backend/</code>.
+          </div>
+        )}
+
+        <div className="mx-auto max-w-7xl">
+          {activeTab === 'command' && (
+            <CommandCenter
+              analytics={analytics}
+              history={history}
+              onNavigate={setActiveTab}
+              onRunBenchmark={handleRunBenchmark}
+            />
+          )}
+          {activeTab === 'scanner' && <LiveScanner onScanComplete={refreshState} />}
+          {activeTab === 'redteam' && (
+            <RedTeamArena
+              benchmark={benchmark}
+              onBenchmarkUpdated={(summary) => {
+                setBenchmark(summary);
+                refreshState();
+              }}
+            />
+          )}
+          {activeTab === 'privacy' && <PrivacyGuard />}
+          {activeTab === 'analytics' && (
+            <SecurityAnalytics
+              benchmark={benchmark}
+              onRunBenchmark={handleRunBenchmark}
+              running={runningBenchmark}
+            />
+          )}
+          {activeTab === 'history' && (
+            <EventHistory history={history} onRefresh={refreshState} />
+          )}
+          {activeTab === 'settings' && (
+            <SecuritySettings
+              settings={settings}
+              onSettingsSaved={(cfg) => setSettings(cfg)}
+            />
+          )}
+          {activeTab === 'docs' && <Documentation />}
+        </div>
+      </main>
+    </div>
+  );
+}
