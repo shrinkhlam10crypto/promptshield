@@ -2,8 +2,8 @@ export default function Documentation() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold text-white">
-          Architecture & Methodology Documentation
+        <h1 className="font-display text-2xl font-bold text-slate-50">
+          Architecture & <span className="abyss-gradient-text">Documentation</span>
         </h1>
         <p className="mt-1 text-sm text-slate-400">
           Transparent engineering reference for PROMPTSHIELD detection layers, scoring math, and known baseline limitations.
@@ -11,7 +11,7 @@ export default function Documentation() {
       </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-800 bg-[#0b1224] p-5 space-y-2">
+        <div className="glass-card glass-card-hover space-y-2 rounded-2xl p-5">
           <h2 className="font-display text-base font-semibold text-cyan-300">
             1. Multi-Layer Detection Pipeline
           </h2>
@@ -31,20 +31,20 @@ export default function Documentation() {
           </ul>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0b1224] p-5 space-y-2">
-          <h2 className="font-display text-base font-semibold text-blue-300">
+        <div className="glass-card glass-card-hover space-y-2 rounded-2xl p-5">
+          <h2 className="font-display text-base font-semibold text-fuchsia-300">
             2. Explainable Risk Scoring (0–100)
           </h2>
           <p className="text-xs leading-relaxed text-slate-300">
             Each detector outputs a bounded layer score (`0–100`). The Risk Scoring Engine weights each layer using configured policy weights, takes 100% of the dominant threat vector plus 45% of secondary active vectors, and applies a multi-vector synergy bonus (+12 for 2 vectors, +20 for 3 vectors).
           </p>
-          <div className="mt-2 rounded-lg bg-[#060913] p-3 font-mono text-xs text-slate-300">
+          <div className="mt-2 rounded-xl border border-cyan-400/15 bg-slate-950/75 p-3 font-mono text-xs text-slate-200">
             0–29: SAFE (ALLOW) · 30–59: SUSPICIOUS (WARN) · 60–100: HIGH RISK (BLOCK)
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0b1224] p-5 space-y-2">
-          <h2 className="font-display text-base font-semibold text-violet-300">
+        <div className="glass-card glass-card-hover space-y-2 rounded-2xl p-5">
+          <h2 className="font-display text-base font-semibold text-[#10B981]">
             3. Benchmark Metric Definitions
           </h2>
           <ul className="list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-slate-300">
@@ -57,8 +57,8 @@ export default function Documentation() {
           </ul>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0b1224] p-5 space-y-2">
-          <h2 className="font-display text-base font-semibold text-amber-300">
+        <div className="glass-card glass-card-hover space-y-2 rounded-2xl p-5">
+          <h2 className="font-display text-base font-semibold text-[#F59E0B]">
             4. Known Limitations & ML Extensibility
           </h2>
           <p className="text-xs leading-relaxed text-slate-300">

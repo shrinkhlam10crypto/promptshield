@@ -38,16 +38,15 @@ export default function SecuritySettings({ settings, onSettingsSaved }) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold text-white">Security Settings</h1>
+        <h1 className="font-display text-2xl font-bold text-slate-50">
+          Security <span className="abyss-gradient-text">Settings</span>
+        </h1>
         <p className="mt-1 text-sm text-slate-400">
           Configure risk thresholds, detector layer weights, WARN enforcement policy, and Privacy Guard behavior.
         </p>
       </div>
 
-      <form
-        onSubmit={handleSave}
-        className="space-y-5 rounded-xl border border-slate-800 bg-[#0b1224] p-6"
-      >
+      <form onSubmit={handleSave} className="glass-card space-y-5 rounded-2xl p-6">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <div>
             <label className="block text-xs font-semibold text-slate-300">
@@ -59,7 +58,7 @@ export default function SecuritySettings({ settings, onSettingsSaved }) {
               max={98}
               value={form.allow_max}
               onChange={(e) => setForm({ ...form, allow_max: Number(e.target.value) })}
-              className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060913] px-3 py-2 font-mono text-sm text-white"
+              className="mt-1.5 w-full rounded-xl border border-cyan-400/20 bg-slate-950/75 px-3 py-2 font-mono text-sm text-slate-50"
             />
           </div>
           <div>
@@ -72,7 +71,7 @@ export default function SecuritySettings({ settings, onSettingsSaved }) {
               max={99}
               value={form.warn_max}
               onChange={(e) => setForm({ ...form, warn_max: Number(e.target.value) })}
-              className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060913] px-3 py-2 font-mono text-sm text-white"
+              className="mt-1.5 w-full rounded-xl border border-cyan-400/20 bg-slate-950/75 px-3 py-2 font-mono text-sm text-slate-50"
             />
           </div>
         </div>
@@ -109,7 +108,7 @@ export default function SecuritySettings({ settings, onSettingsSaved }) {
             <select
               value={form.warn_mode_policy}
               onChange={(e) => setForm({ ...form, warn_mode_policy: e.target.value })}
-              className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060913] px-3 py-2 text-sm text-white"
+              className="mt-1.5 w-full rounded-xl border border-cyan-400/20 bg-slate-950/75 px-3 py-2 text-sm text-slate-50"
             >
               <option value="REVIEW_REQUIRED">REVIEW_REQUIRED (Hold for human review)</option>
               <option value="CONSTRAINED_SANDBOX">
@@ -119,33 +118,33 @@ export default function SecuritySettings({ settings, onSettingsSaved }) {
           </div>
 
           <div className="flex flex-col justify-center gap-3 pt-4">
-            <label className="flex items-center gap-2.5 text-sm text-slate-200">
+            <label className="flex items-center gap-2.5 text-sm text-slate-100">
               <input
                 type="checkbox"
                 checked={form.auto_redact_pii}
                 onChange={(e) => setForm({ ...form, auto_redact_pii: e.target.checked })}
-                className="h-4 w-4 accent-cyan-500"
+                className="h-4 w-4 accent-cyan-400"
               />
               Auto-redact detected PII before LLM forwarding
             </label>
-            <label className="flex items-center gap-2.5 text-sm text-slate-200">
+            <label className="flex items-center gap-2.5 text-sm text-slate-100">
               <input
                 type="checkbox"
                 checked={form.demo_mode}
                 onChange={(e) => setForm({ ...form, demo_mode: e.target.checked })}
-                className="h-4 w-4 accent-violet-500"
+                className="h-4 w-4 accent-fuchsia-400"
               />
               Enable Judge Demo Mode shortcuts
             </label>
           </div>
         </div>
 
-        {error && <div className="text-sm text-rose-400">{error}</div>}
-        {savedMsg && <div className="text-sm text-emerald-400">{savedMsg}</div>}
+        {error && <div className="text-sm text-[#FB7185]">{error}</div>}
+        {savedMsg && <div className="text-sm text-[#10B981]">{savedMsg}</div>}
 
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white"
+          className="btn-abyss inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
         >
           <Save className="h-4 w-4" />
           Save Policy Settings
